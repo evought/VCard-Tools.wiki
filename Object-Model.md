@@ -1,0 +1,20 @@
+This page will describe the conceptual relationships in the vCardTools classes, design concepts, and eventual design goals.
+
+The following diagram describes the relationships between the vCardTools classes as of the [0.9 milestone](https://github.com/evought/VCard-Tools/milestones/0.9%20Initial%20Usable%20Release).
+As this is the first 'real' release of the package, the diagram represents the design starting point.
+It will be used to give the reader a good idea of how the classes interrelate as well as to identify issues
+which will likely be targeted in future development.
+
+![Class Relationship Diagram a/o Milestone 0.9](https://github.com/evought/VCard-Tools/blob/master/docs/vCardToolsClassDiagramAOMilestone0.9.png)
+
+The package is encapsulated in the vCardTools namespace. The primary classes of interest are:
+
+* vCard: the basic representation of the Contact record. Includes import/export to/from raw .vcf text format.
+
+* vCardDB: the mechanism for vCards database persistence (see [[RDBMS Schema]]). It stores a PDO connection but does not take ownership of it. Some facilities are provided for listing/searching records.
+
+* Template: a tool for highly configurable output of vCard records as HTML (or potentially any markup) via named fragments of text and recursive substitutions.
+Templates can be defined on-the-fly or stored in .ini files and registered.
+The *fallback* mechanism allows one Template to inherit definitions from a base template (to any depth), making it easy to redefine only the aspects of interest to a particular page, listing, or application.
+
+Dependencies are carefully one-way. In other words, vCard may be used by itself, or vCardDB and Template may be used without the other.
