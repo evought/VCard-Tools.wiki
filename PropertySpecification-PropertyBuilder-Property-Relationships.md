@@ -8,7 +8,7 @@ straight-forward way as possible while detecting and protecting against common e
 To that end, a Property is modeled as an interface with the loose categories of property behaviors identifiable in the specification modeled as subtypes. The subtypes grow out of, but do not strictly follow, the private property metadata in the original [Nuovo vCard Parser](https://github.com/nuovo/vCard-parser) class.
 A property may by Typeable, for instance, modeled by [TypedProperty](https://github.com/evought/VCard-Tools/blob/master/src/TypedProperty.php), it may have simple fields ([SimpleProperty](https://github.com/evought/VCard-Tools/blob/master/src/SimpleProperty.php)) or structured fields ([StructuredProperty](https://github.com/evought/VCard-Tools/blob/master/src/StructuredProperty.php)).
 
-As the RFC permits these behaviors in various combinations, e.g.: a property with structured fields may or may not be typed, the combinations are represented by PHP interfaces and traits as mix-ins. Thus, [TypedStructuredProperty](https://github.com/evought/VCard-Tools/blob/master/src/TypedStructuredProperty.php).
+As the RFC permits these behaviors in various combinations, e.g.: a property with structured fields may or may not be typed, the combinations are represented by PHP interfaces and traits as mix-ins. Thus, [TypedStructuredProperty](https://github.com/evought/VCard-Tools/blob/master/src/TypedStructuredProperty.php). 
 
 ## Class Relationships ##
 
@@ -32,3 +32,6 @@ Property therefore follows the principle that all instances are valid instances;
 Property retains a reference to its defining Specification, allowing the caller to later interrogate its constraints.
 This facilitates safe storage of properties even without the caller having to know which properties it is
 dealing with ahead of time.
+
+Each of the subtypes generally appears in pairs with the Property/PropertyBuilder lines therefore being mirrored: StructuredPropertyBuilder paired with StructuredProperty, TypedPropertyBuilder paired with TypedProperty, etc. Because the pairs are necessarily tightly coupled and a Builder is needed to create each Property subtype, the testcases are named after the Builder and only one test class need be provided per pair of concrete classes. As PHP does not support multiple inheritance, interfaces represent the mix-in API and traits are used behind the scenes to organize reusable code.
+Potentially, this makes it easy to stub out Properties/PropertyBuilders for testing or to create persistent-storage doubles.
