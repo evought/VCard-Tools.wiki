@@ -34,5 +34,11 @@ This facilitates safe storage of properties even without the caller having to kn
 dealing with ahead of time.
 
 ![Property/PropertyBuilder Class Hierarchy](https://github.com/evought/VCard-Tools/blob/master/docs/PropertyHierarchy.png)
+
 Each of the subtypes generally appears in pairs with the Property/PropertyBuilder lines therefore being mirrored: StructuredPropertyBuilder paired with StructuredProperty, TypedPropertyBuilder paired with TypedProperty, etc. Because the pairs are necessarily tightly coupled and a Builder is needed to create each Property subtype, the testcases are named after the Builder and only one test class need be provided per pair of concrete classes. As PHP does not support multiple inheritance, interfaces represent the mix-in API and traits are used behind the scenes to organize reusable code.
 Potentially, this makes it easy to stub out Properties/PropertyBuilders for testing or to create persistent-storage doubles.
+
+The class hierarchy diagram is intentionally incomplete.
+In particular, as noted, it leaves out most of the traits used to reuse code within the hierarchy.
+It is also possible that this diagram may be outdated by future changes.
+It is intended to show how the classes/interfaces/traits are intended to be related, however, and the API documentation always contains complete generated inheritance diagrams for the current version.
